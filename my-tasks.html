@@ -1,0 +1,14 @@
+
+<html><body>
+<h2>My Tasks</h2>
+<h3>Assigned by Admin</h3>
+<table border='1'><tr><th>Project</th><th>Village</th><th>Action</th></tr>
+<tr><td>BISU Bihar</td><td>Rampur</td><td><a href='task-details.html'>Open Task</a></td></tr>
+</table>
+<h3>Self Created Tasks</h3>
+<div id='selfTasks'></div>
+<script>
+let t=JSON.parse(localStorage.getItem('tasks')||'[]');
+selfTasks.innerHTML=t.map(x=>x.project+' - '+x.village+' ('+x.status+')').join('<br>');
+</script>
+</body></html>

@@ -1,0 +1,15 @@
+
+<html><body><h2>Task Assignment</h2>
+<input id='project' placeholder='Project'>
+<input id='employee' placeholder='Employee'>
+<input id='village' placeholder='Village'>
+<input id='area' placeholder='Area'>
+<button onclick='assignTask()'>Assign</button>
+<script>
+function assignTask(){
+ let t=JSON.parse(localStorage.getItem('tasks')||'[]');
+ t.push({project:project.value,employee:employee.value,village:village.value,area:area.value,status:'Assigned'});
+ localStorage.setItem('tasks',JSON.stringify(t));
+ alert('Task Assigned');
+}
+</script></body></html>

@@ -1,0 +1,23 @@
+
+<html><body>
+<h2>Running Task Monitor</h2>
+<p>Current Task Information</p>
+<p>Status: <span id='status'></span></p>
+<p>Started At: <span id='started'></span></p>
+<h3>Working Time: <span id='timer'>0</span></h3>
+
+<button onclick="localStorage.setItem('taskStatus','Break')">Break</button>
+<button onclick="localStorage.setItem('taskStatus','Running')">Resume</button>
+<button onclick="localStorage.setItem('taskStatus','Completed')">Complete</button>
+
+<script>
+status.innerText=localStorage.getItem('taskStatus')||'Idle';
+started.innerText=new Date(Number(localStorage.getItem('workStart')||Date.now())).toLocaleString();
+setInterval(()=>{
+ let s=Number(localStorage.getItem('workStart')||0);
+ if(!s) return;
+ let sec=Math.floor((Date.now()-s)/1000);
+ timer.innerText=sec+' sec';
+},1000);
+</script>
+</body></html>

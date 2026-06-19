@@ -1,0 +1,23 @@
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<h2>Excel Import</h2>
+
+<input type="file" id="excelFile">
+
+<button onclick="loadExcel()">
+  Preview Excel
+</button>
+
+<div>
+  Valid Records: <span id="validCount">0</span>
+  Invalid Records: <span id="invalidCount">0</span>
+</div>
+
+<table id="previewTable">
+</table>
+
+<button onclick="approveImport()">
+  Approve Import
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="js/imports.js"></script>

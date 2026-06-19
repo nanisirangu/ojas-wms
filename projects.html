@@ -1,0 +1,27 @@
+
+<html><body>
+<h2>Projects</h2>
+<input id='pname' placeholder='Project Name'>
+<input id='district' placeholder='District'>
+<button onclick='addProject()'>Create Project</button>
+<table border='1' width='100%'>
+<tbody id='prows'></tbody>
+</table>
+<script>
+function gp(){return JSON.parse(localStorage.getItem('projects')||'[]')}
+function sp(v){localStorage.setItem('projects',JSON.stringify(v))}
+function addProject(){
+ let p=gp();
+ p.push({name:pname.value,district:district.value});
+ sp(p); render();
+}
+function delp(i){
+ let p=gp(); p.splice(i,1); sp(p); render();
+}
+function render(){
+ let p=gp();
+ prows.innerHTML=p.map((x,i)=>`<tr><td>${x.name}</td><td>${x.district}</td><td><button onclick="delp(${i})">Delete</button></td></tr>`).join('');
+}
+render();
+</script>
+</body></html>

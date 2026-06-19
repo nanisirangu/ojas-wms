@@ -1,0 +1,32 @@
+
+<html><body>
+<h2>Create Own Task</h2>
+<input id='project' placeholder='Project'><br><br>
+<input id='district' placeholder='District'><br><br>
+<input id='village' placeholder='Village'><br><br>
+<input id='villageno' placeholder='Village No'><br><br>
+<input id='rtno' placeholder='RT No'><br><br>
+<input id='area' placeholder='Area'><br><br>
+<textarea id='remarks' placeholder='Remarks'></textarea><br><br>
+
+<button onclick='saveTask()'>Save Draft</button>
+<button onclick='startTask()'>Create & Start</button>
+
+<script>
+function getT(){return JSON.parse(localStorage.getItem('tasks')||'[]')}
+function save(v){localStorage.setItem('tasks',JSON.stringify(v))}
+function saveTask(){
+ let t=getT();
+ t.push({project:project.value,district:district.value,village:village.value,status:'Draft'});
+ save(t); alert('Draft Saved');
+}
+function startTask(){
+ let t=getT();
+ t.push({project:project.value,district:district.value,village:village.value,area:area.value,status:'Running',source:'Employee'});
+ save(t);
+ localStorage.setItem('workStart',Date.now());
+ localStorage.setItem('taskStatus','Running');
+ alert('Task Created & Started');
+}
+</script>
+</body></html>
